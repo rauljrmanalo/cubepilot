@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CubePilot — camera Rubik's cube solver</title>
+<script>
+(function(){
+  var t = localStorage.getItem('cubepilot-theme');
+  if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+})();
+</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Cube<em>Pilot</em></div>
+  <button class="theme-toggle" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">☀️</button>
+  <div class="status-pill" id="statusPill">loading solver…</div>
+</header>
+
+<main>
+
+  <!-- STEP 1: SCAN -->
+  <section class="step active" id="stepScan">
+    <div class="scan-grid">
+      <div class="cam">
+        <video id="video" playsinline></video>
+        <canvas id="camCanvas" width="960" height="720"></canvas>
+        <div class="hint" id="camHint">Click “Start camera”, then fill the grid with the cube face</div>
+      </div>
+      <div class="side-card">
+        <h3>Scan · face <span id="faceNum">1</span> of 6</h3>
+        <div class="dots" id="dots"></div>
+        <div class="face-instr" id="faceInstr"></div>
+        <div class="face-sub" id="faceSub"></div>
+        <div class="scan-actions">
+          <button class="btn btn-primary" id="btnCam">Start camera</button>
+          <button class="btn btn-primary" id="btnCapture" style="display:none">Capture face</button>
+          <button class="btn btn-ghost" id="btnRedo" style="display:none">Redo previous</button>
+        </div>
+        <div class="orient-tip">Hold the cube <b>flat toward the camera</b> and fill the guide square. Black plastic between the colours is fine — the reader ignores dark pixels and locks onto the coloured tiles. Watch the 9 dots: they show exactly what's being read. You can fix any sticker by hand in the next step.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: REVIEW -->
+  <section class="step" id="stepReview">
+    <div class="review-msg" id="reviewMsg">Tap any sticker to cycle its colour. Centers (marked ◎) define each face.</div>
+    <div class="net" id="net"></div>
+    <div class="review-actions">
+      <button class="btn btn-ghost" id="btnRescan">Rescan</button>
+      <button class="btn btn-primary" id="btnSolve">Solve it</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: SOLVE -->
+  <section class="step" id="stepSolve">
+    <div class="solve-grid">
+      <div><canvas id="three"></canvas></div>
+      <div class="side-card">
+        <h3>Follow along</h3>
+        <div class="move-now" id="moveNow">—</div>
+        <div class="move-desc" id="moveDesc">Press Next to begin</div>
+        <div class="move-count" id="moveCount"></div>
+        <div class="nav">
+          <button class="btn btn-ghost" id="btnPrev">◀ Back</button>
+          <button class="btn btn-primary" id="btnNext">Next ▶</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="donecard" id="doneCard"><h2>Solved! 🎉</h2></div>
+        <div class="hold-tip"><b>Keep the cube in one grip the whole time:</b> white center up, green center facing you. Every move is named as if you're looking straight at that face — clockwise means clockwise from that face's point of view. Drag the 3D cube to peek around it.</div>
+        <div style="margin-top:12px"><button class="btn btn-ghost" id="btnRestart">Scan a new cube</button></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Colour detection + Kociemba two-phase solver run entirely in your browser. Solver: cubejs (MIT).</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="js/vendor/cube.js"></script>
+<script src="js/vendor/solve.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
