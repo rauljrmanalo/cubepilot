@@ -30,18 +30,6 @@ Point your webcam at your Rubik's cube, scan all 6 faces, and get a step-by-step
 
 > **Don't open `index.html` by double-clicking it** — browsers block camera access on `file://` URLs so the webcam won't work. It must go through Live Server.
 
-## Project structure
-cubepilot/
-cubepilot/
-├── index.html          page structure (scan / review / solve steps)
-├── css/
-│   └── styles.css      all styling, light + dark themes
-└── js/
-    ├── app.js          camera scanning, colour detection, review UI,
-    │                   solver, animated Three.js 3D cube
-    └── vendor/
-        ├── cube.js     cubejs — cube model (MIT)
-        └── solve.js    cubejs — Kociemba two-phase solver (MIT)
 
 ## Where things live in `app.js`
 
